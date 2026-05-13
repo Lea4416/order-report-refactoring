@@ -129,8 +129,48 @@ class Gestion {
     $outputLines[] = sprintf('Total Tax Collected: %.2f EUR', $totalTaxCollected);
 
     $result = implode("\n", $outputLines);
-
-
     }
 
+    public function gestionfraisport(){
+        // Frais de port complexes (duplication)
+        $ship = 0.0;
+        $weight = $totalsByCustomer[$cid]['weight'];
+
+        if ($sub < SHIPPING_LIMIT) {
+            $shipZone = $shippingZones[$zone] ?? ['base' => 5.0, 'per_kg' => 0.5];
+            $baseShip = $shipZone['base'];
+
+            if ($weight > 10) {
+                $ship = $baseShip + ($weight - 10) * $shipZone['per_kg'];
+            } elseif ($weight > 5) {
+                // Palier intermédiaire (règle cachée)
+                $ship = $baseShip + ($weight - 5) * 0.3;
+            } else {
+                $ship = $baseShip;
+            }
+
+            // Majoration zones éloignées
+            if ($zone === 'ZONE3' || $zone === 'ZONE4') {
+                $ship = $ship * 1.2;
+            }
+        } else {
+            // Livraison gratuite mais frais manutention poids élevé
+            if ($weight > 20) {
+                $ship = ($weight - 20) * 0.25;
+            }
+        }
+    }
+
+    public function conversion(){
+     $currencyRate = 1.0;
+        if ($currency === 'USD') {
+            $currencyRate = 1.1;
+        } elseif ($currency === 'GBP') {
+            $currencyRate = 0.85;
+        }
+
+        $total = round(($taxable + $tax + $ship + $handling) * $currencyRate, 2);
+        $grandTotal += $total;
+        $totalTaxCollected += $tax * $currencyRate;
+    }
 }

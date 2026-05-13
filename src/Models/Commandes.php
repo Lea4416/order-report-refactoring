@@ -1,6 +1,8 @@
 <?php
 
 require_once("./src/Core/Db.php");
+    require_once("./src/Models/Produits.php");
+    require_once("./src/Models/Promotions.php");
 
 class Commandes {
 
@@ -10,6 +12,11 @@ class Commandes {
         $this->paths = $db->index();
     }
 
+    /**
+     * Afficher les commandes sous formats
+     *
+     * @return void
+     */
      public function afficher()
     {
         // Lecture orders (mélange parsing et validation)

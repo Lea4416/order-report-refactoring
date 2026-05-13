@@ -14,6 +14,11 @@ class Promotions
         $this->paths = $db->index();
     }
 
+    /**
+     * Afficher les promotions
+     *
+     * @return void
+     */
     public function afficher()
     {
         // Lecture promotions (parsing avec @ pour supprimer warnings)
@@ -36,6 +41,41 @@ class Promotions
         return $promotions;
     }
 
+        /**
+     * Avoir une promotion
+     *
+     * @return void
+     */
+    public function getPromotions()
+{
+    $promotions = [];
+
+    if (($handle = fopen($this->paths['promoPath'], 'r')) !== false) {
+
+        fgetcsv($handle);
+
+        while (($data = fgetcsv($handle)) !== false) {
+
+            $promotions[$data[0]] = [
+                'code' => $data[0],
+                'type' => $data[1],
+                'value' => $data[2],
+                'active' => ($data[3] ?? 'true') === 'true'
+            ];
+        }
+
+        fclose($handle);
+    }
+
+    return $promotions;
+}
+
+
+    /**
+     * Calcuk point de fidélité
+     *
+     * @return void
+     */
     public function calculPoint()
     {
         $loyaltyPoints = [];
@@ -47,8 +87,26 @@ class Promotions
                 $loyaltyPoints[$cid] = 0;
             }
             // Calcul basé sur prix commande
-            $loyaltyPoints[$cid] += $o['qty'] * $o['unit_price'] * $loyality_ratio;
+            $loyaltyPoints[$cid] += $o['qty'] * $o['unit_price'] * SELF::loyality_ratio;
         }
         return $loyaltyPoints;
     }
+
+        public function pallier(){
+        $sub = 0;
+            // Remise par paliers (duplication + magic numbers)
+        $disc = 0.0;
+        if ($sub > 50) {
+            $disc = $sub * 0.05;
+        }
+        if ($sub > 100) {
+            $disc = $sub * 0.10; // écrase la précédente (bug intentionnel)
+        }
+        if ($sub > 500) {
+            $disc = $sub * 0.15;
+        }
+        if ($sub > 1000 && $level === 'PREMIUM') {
+            $disc = $sub * 0.20;
+        }
+        }
 }

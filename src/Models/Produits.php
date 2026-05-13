@@ -9,6 +9,32 @@ class Produits
         $this->paths = $db->index();
     }
 
+    public function getProducts()
+{
+    $products = [];
+
+    if (($handle = fopen($this->paths['prodPath'], 'r')) !== false) {
+
+        fgetcsv($handle); // headers
+
+        while (($data = fgetcsv($handle)) !== false) {
+
+            $products[$data[0]] = [
+                'id' => $data[0],
+                'name' => $data[1],
+                'category' => $data[2],
+                'price' => (float)$data[3],
+                'weight' => (float)($data[4] ?? 1),
+                'taxable' => ($data[5] ?? 'true') === 'true'
+            ];
+        }
+
+        fclose($handle);
+    }
+
+    return $products;
+}
+
     public function afficher()
     {
         // Lecture products

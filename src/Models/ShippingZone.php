@@ -10,6 +10,11 @@ class ShippingZone{
         $this->paths = $db->index();
     }
 
+    /**
+     * Afficher les zones de livraison
+     *
+     * @return void
+     */
      public function afficher()
     {
         // Lecture shipping zones (encore une autre variation)

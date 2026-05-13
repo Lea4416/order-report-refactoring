@@ -47,7 +47,7 @@ class AccueilController{
     }
 
     public function afficherGroupementParClient(){
-        return $this->commandes->afficher();
+        return $this->customers->groupementClient();
     }
 
 }

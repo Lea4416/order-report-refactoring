@@ -3,37 +3,33 @@ include_once ('./src/Views/composant/header.php')
 ?>
 <h1>Magasin d'informatique</h1>
 
-<h2>Client</h2>
-<?php 
-$customers = $controller->afficherCustomer();
-// var_dump($customers);
-?>
+<p>Voici la page inventaire de la boutique</p>
 
 <h2>Produits</h2>
+
+<p>Voici les produits vendu</p>
 <?php
 $produits = $controller->afficherProduit();
 // var_dump($produits);
 ?>
 
+<h2>La listes des clients</h2>
 
-<h2>Zone de vente</h2>
-<?php
-$zones = $controller->afficherShippingZones();
-var_dump($zones);
+<?php $customer = $controller->afficherCustomer() ?>
+
+<h2>Les commandes</h2>
+
+<?php $commanndes = $controller->afficherCommandes() ;
+    var_dump($commanndes);
 ?>
 
-<h2>Promotions</h2>
-<?php
-$promotions = $controller->afficherPromotions();
-// var_dump($promotions);
+<h2>Les promotions</h2>
+
+<?php $promotions = $controller->afficherPromotions() ;
+    var_dump($promotions);
 ?>
 
-<h2>Commandes</h2>
 
-<?php 
-$commandes = $controller->afficherCommandes();
-// var_dump($commandes);
-?>
 
 
 <?php
