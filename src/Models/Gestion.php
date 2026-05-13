@@ -1,3 +1,49 @@
+<?php    
+
+class Gestion {
+
+     /**
+     * Taxation produit
+     * cont int
+     */
+    const tax = 0.2;
+
+    /**
+     * Limite d'envoie
+     * const int
+     */
+    const shipping_limit = 50;
+
+    /**
+     * Fais de port
+     * const int
+     */
+    const ship = 5.0;
+
+    /**
+     * Limite de commande
+     * const int
+     */
+    const premium_thresold = 1000;
+
+    /**
+     * Reduction fidélité
+     * const int
+     */
+    const loyality_ratio = 0.01;
+
+    /**
+     * Frais de manutention
+     * const 2.5
+     */
+    const handling_fee = 2.5;
+
+    /**
+     * Réduction maximal
+     * const int
+     */
+    const max_discount = 200;
+    
     // Frais de port complexes (duplication)
     public function fraisDePort()
     {
@@ -84,4 +130,7 @@
 
     $result = implode("\n", $outputLines);
 
+
     }
+
+}

@@ -12,16 +12,6 @@ function run()
    
    
 
-    // Lecture shipping zones (encore une autre variation)
-
-    // Lecture promotions (parsing avec @ pour supprimer warnings)
-
-    // Lecture orders (mélange parsing et validation)
-
-    // Calcul points de fidélité (première duplication)
-
-
-    // Groupement par client (logique métier mélangée)
 
 
     // Génération rapport (mélange calculs + formatage + I/O)
@@ -91,33 +81,7 @@ function run()
             $loyaltyDiscount = $loyaltyDiscount * $ratio;
         }
 
-        // Calcul taxe (gestion spéciale par produit)
-        $taxable = $sub - $totalDiscount;
-        $tax = 0.0;
-
-        // Vérifier si tous produits taxables
-        $allTaxable = true;
-        foreach ($totalsByCustomer[$cid]['items'] as $item) {
-            $prod = $products[$item['product_id']] ?? null;
-            if ($prod && isset($prod['taxable']) && $prod['taxable'] === false) {
-                $allTaxable = false;
-                break;
-            }
-        }
-
-        if ($allTaxable) {
-            $tax = round($taxable * TAX, 2); // Arrondi 2 décimales
-        } else {
-            // Calcul taxe par ligne (plus complexe)
-            foreach ($totalsByCustomer[$cid]['items'] as $item) {
-                $prod = $products[$item['product_id']] ?? null;
-                if ($prod && ($prod['taxable'] ?? true) !== false) {
-                    $itemTotal = $item['qty'] * ($prod['price'] ?? $item['unit_price']);
-                    $tax += $itemTotal * TAX;
-                }
-            }
-            $tax = round($tax, 2);
-        }
+        
 
         // Frais de port complexes (duplication)
         $ship = 0.0;
